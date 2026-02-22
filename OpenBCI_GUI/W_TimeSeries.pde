@@ -61,7 +61,12 @@ public enum TimeSeriesYLim implements IndexingInterface
     UV_200 (3, 200, "200 uV"),
     UV_400 (4, 400, "400 uV"),
     UV_1000 (5, 1000, "1000 uV"),
-    UV_10000 (6, 10000, "10000 uV");
+    UV_10000 (6, 10000, "10000 uV"),
+    MV_100 (7, 100000, "100 mV"),
+    MV_200 (8, 200000, "200 mV"),
+    MV_400 (9, 400000, "400 mV"),
+    MV_600 (10, 600000, "600 mV"),
+    MV_1000 (11, 1000000, "1000 mV");
 
     private int index;
     private int value;
@@ -751,8 +756,17 @@ class ChannelBar {
     //Update yAxis text and responsively size Textfield
     private void customYLim(TextBox tb, int limit) {
         StringBuilder s = new StringBuilder(limit > 0 ? "+" : "");
-        s.append(limit);
-        s.append("uV");
+        
+        // 如果超过10000 uV，转换为mV显示
+        if (abs(limit) >= 10000) {
+            float mV = limit / 1000.0f;
+            s.append(String.format("%.0f", mV));
+            s.append("mV");
+        } else {
+            s.append(limit);
+            s.append("uV");
+        }
+        
         tb.setText(s.toString());
     }
 

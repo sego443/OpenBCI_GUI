@@ -39,7 +39,7 @@ class W_fft extends Widget {
     };
 
     int[] xLimOptions = {20, 40, 60, 100, 120, 250, 500, 800};
-    int[] yLimOptions = {10, 50, 100, 1000};
+    int[] yLimOptions = {10, 50, 100, 1000, 100000, 200000, 400000, 600000, 1000000};
 
     int xLim = xLimOptions[2];  //maximum value of x axis ... in this case 20 Hz, 40 Hz, 60 Hz, 120 Hz
     int xMax = xLimOptions[xLimOptions.length-1];   //maximum possible frequency in FFT
@@ -219,8 +219,8 @@ void MaxFreq(int n) {
 
 //triggered when there is an event in the VertScale Dropdown
 void VertScale(int n) {
-
-    w_fft.fft_plot.setYLim(0.1, w_fft.yLimOptions[n]); //update the yLim of the FFT_Plot
+    w_fft.yLim = w_fft.yLimOptions[n]; //update yLim variable
+    w_fft.fft_plot.setYLim(0.1, w_fft.yLim); //update the yLim of the FFT_Plot
     settings.fftMaxuVSave = n; //save the yLim to variable for save/load settings
 }
 
